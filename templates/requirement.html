@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="max-w-xl mx-auto py-16">
+
+<h1 class="text-4xl font-bold mb-8">
+Create Requirement
+</h1>
+
+<form method="POST" class="space-y-4">
+
+<input name="title"
+placeholder="Flood Relief Support"
+class="w-full p-4 border rounded-xl">
+
+<textarea name="description"
+placeholder="Need 4 medical and driving volunteers urgently"
+class="w-full p-4 border rounded-xl h-40"></textarea>
+
+<button class="w-full p-4 bg-blue-600 text-white rounded-xl">
+Analyze with AI
+</button>
+
+</form>
+
+</div>
+
+{% endblock %}
