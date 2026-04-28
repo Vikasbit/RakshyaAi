@@ -13,7 +13,7 @@ if not firebase_admin._apps:
 db = firestore.client()
 
 #GEMINI
-genai.configure(api_key="YOUR_API_KEY")
+genai.configure(api_key="AIzaSyBZ76AlCZ7uurjz-WyPDTtVEDKhybOEtPs")
 model = genai.GenerativeModel("models/gemini-1.5-flash-latest")
 
 #SKILL NORMALIZATION
