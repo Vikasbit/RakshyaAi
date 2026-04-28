@@ -5,18 +5,18 @@ import google.generativeai as genai
 
 app = Flask(__name__)
 
-# ================= FIREBASE =================
+#FIREBASE
 if not firebase_admin._apps:
     cred = credentials.Certificate("firebase-key.json")
     firebase_admin.initialize_app(cred)
 
 db = firestore.client()
 
-# ================= GEMINI =================
+#GEMINI
 genai.configure(api_key="YOUR_API_KEY")
 model = genai.GenerativeModel("models/gemini-1.5-flash-latest")
 
-# ================= SKILL NORMALIZATION =================
+#SKILL NORMALIZATION
 SKILL_MAP = {
     "first aid": "medical",
     "nursing": "medical",
@@ -48,7 +48,7 @@ def normalize(skills):
     return list(set(normalized))
 
 
-# ================= AI SKILL EXTRACT =================
+#AI SKILL EXTRACT
 def extract_skills(text):
     prompt = f"""
 Extract ONLY skills from:
@@ -67,13 +67,13 @@ medical, driving, rescue
         return normalize(text.lower().split())
 
 
-# ================= HOME =================
+#HOME
 @app.route("/")
 def home():
     return render_template("index.html")
 
 
-# ================= VOLUNTEERS =================
+#VOLUNTEERS
 @app.route("/volunteers", methods=["GET", "POST"])
 def volunteers():
 
@@ -99,7 +99,7 @@ def volunteers():
     return render_template("volunteers.html", users=users)
 
 
-# ================= REQUIREMENT =================
+#REQUIREMENT
 @app.route("/requirement", methods=["GET", "POST"])
 def requirement():
 
@@ -122,12 +122,12 @@ def requirement():
 
             score = 0
 
-            # 🔹 skill matching
+            #skill matching
             for skill in required_skills:
                 if skill in v_skills:
                     score += 3
 
-            # 🔹 city bonus
+            #city bonus
             if req_city and v_city == req_city:
                 score += 1
 
@@ -149,6 +149,6 @@ def requirement():
     return render_template("requirement.html")
 
 
-# ================= RUN =================
+#RUN
 if __name__ == "__main__":
     app.run(debug=True)
